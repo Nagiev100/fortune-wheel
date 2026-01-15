@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>fortune-wheel</title>
+    <link rel="stylesheet" type="text/css" href="style/style.css">
+</head>
+<body>
+  <div class="container">
+      <div class="spinBtn">Spin</div>
+      <div class="wheel">
+          <div class="number" style="--i:1;--clr:#ff6b6b"><span>100</span></div>
+          <div class="number" style="--i:2;--clr:#feca57"><span>1</span></div>
+          <div class="number" style="--i:3;--clr:#48dbfb"><span>5</span></div>
+          <div class="number" style="--i:4;--clr:#1dd1a1"><span>400</span></div>
+          <div class="number" style="--i:5;--clr:#5f27cd"><span>2</span></div>
+          <div class="number" style="--i:6;--clr:#54a0ff"><span>10</span></div>
+          <div class="number" style="--i:7;--clr:#00d2d3"><span>89</span></div>
+          <div class="number" style="--i:8;--clr:#c8d6e5"><span>111</span></div>
+      </div>
+  </div>
+ <script>
+     let wheel = document.querySelector('.wheel');
+     let spinBtn = document.querySelector('.spinBtn');
+     let value = Math.ceil(Math.random() * 3600)
+
+     spinBtn.onclick = function () {
+         wheel.style.transform = "rotate(" + value + "deg)"
+         value += Math.ceil(Math.random() * 3600)
+     }
+ </script>
+</body>
+</html>
